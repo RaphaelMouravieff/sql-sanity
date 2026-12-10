@@ -171,3 +171,28 @@ def test_postgres_traps():
         assert codes(db, trap["correct_sql"]) == [], trap["id"]
     with pytest.raises(Exception):
         db.query("DELETE FROM products")
+
+
+def test_fanout_not_confirmed_is_only_info(db):
+    # the join could duplicate orders, but this filter keeps one shipment per order
+    sql = "SELECT SUM(o.total_cents) FROM orders o JOIN shipments s ON s.order_id = o.id WHERE s.id = 1"
+    assert codes(db, sql) == []
+    assert "FANOUT_AGGREGATE" in codes(db, sql, include_info=True)
+
+
+def test_fanout_ignores_columns_used_only_in_conditions(db):
+    # orders are duplicated, but the summed values come from order_items, which are not
+    sql = ("SELECT SUM(CASE WHEN o.status = 'paid' THEN i.quantity ELSE 0 END) FROM orders o "
+           "JOIN order_items i ON i.order_id = o.id")
+    assert codes(db, sql) == []
+
+
+def test_integer_division_checks_stored_values(tmp_path):
+    import sqlite3
+    p = tmp_path / "t.db"
+    con = sqlite3.connect(p)
+    con.execute("CREATE TABLE t (a INTEGER, b INTEGER)")
+    con.execute("INSERT INTO t VALUES (180.5, 2)")  # declared INTEGER, stored REAL
+    con.commit()
+    con.close()
+    assert codes(sqlsanity.DB(str(p)), "SELECT SUM(a) / COUNT(b) FROM t") == []

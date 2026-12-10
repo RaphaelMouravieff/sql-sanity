@@ -28,6 +28,36 @@ date formats) to flag these bugs before the number leaves the terminal.
 
 <p align="center"><img src="assets/demo.png" alt="sqlsanity flags a join fan-out that inflates a SUM" width="90%"></p>
 
+## Found in the wild: 59 wrong gold answers in BIRD
+
+<p align="center"><img src="assets/bird.png" alt="59 wrong gold answers found in BIRD" width="90%"></p>
+
+[BIRD](https://bird-bench.github.io) is one of the reference benchmarks for text-to-SQL. We ran
+`sqlsanity` on the 1,534 gold queries of its dev set: **no LLM, no API key, 75 seconds on a
+laptop**. It raised 78 high-severity findings. We reviewed each one by hand:
+
+| Verdict | Queries |
+|---|---|
+| The gold query answers a different question than the one asked | **59** |
+| Technically right, but harmless here or the question is ambiguous | 12 |
+| False positive | 7 |
+
+Most of the 59 count joined rows instead of entities. Two examples:
+
+- *"How many male patients have their GOT in the normal range?"* The gold query joins
+  patients to their lab tests and returns **1,924**: the number of tests. There are **45** patients.
+- *"How many French drivers obtain a lap time under 2 minutes?"* Gold: **24,465** (lap records).
+  Drivers: **9**.
+
+It also caught a gold filter on `element = 'c1'` (digit one) where chlorine is stored as
+`'cl'`, and one on `'Mornington'` where the data says `'mornington'`.
+
+Every finding and our verdict are in [`bird/high_findings_reviewed.csv`](bird/high_findings_reviewed.csv);
+reproduce with [`bird/scan_bird.py`](bird/scan_bird.py). Annotation errors in BIRD are
+documented in depth by [a 2026 study](https://arxiv.org/abs/2601.08778), which found far
+more with an LLM agent plus human review. The point here is different: a cheap, deterministic
+check catches a whole class of them, and the same check runs on *your* queries.
+
 ## Quickstart
 
 **As a skill for your coding agent** (the agent follows the procedure and runs the checker by itself):
@@ -77,6 +107,9 @@ or a `postgresql://` URL. Connections are always opened read-only.
 The fan-out check is not a pattern match: it asks the database whether each join key is
 unique, follows duplication through chains of joins, and knows that a `GROUP BY`/`DISTINCT`
 subquery or an anti-join (`LEFT JOIN ... WHERE x.id IS NULL`) does not duplicate anything.
+Then it **confirms on the data**: it runs the query's own joins and filters and compares the
+number of joined rows with the number of distinct rows. If nothing is actually duplicated, the
+finding is downgraded to INFO.
 
 ## The skill: a procedure, not just a linter
 
@@ -111,18 +144,14 @@ Point your own text-to-SQL system at `traps/shop.db` and see how it does.
 
 ### Honest note: do frontier agents fall for these?
 
-On this small, clean schema, **not much**. We asked Claude Sonnet and Claude Haiku (as agents
-with a SQLite shell, no skill) the 8 questions: both answered all 8 correctly, using `EXISTS`,
-`COUNT(DISTINCT)`, half-open date ranges and `1.0 *` on their own. These traps are textbook,
-and good models know the textbook.
+On this small, clean demo schema, **not much**. We asked Claude Sonnet and Claude Haiku (as
+agents with a SQLite shell, no skill) the 8 questions: both answered all 8 correctly. These
+traps are textbook, and good models know the textbook.
 
-Where these bugs actually show up:
-- **one-shot text-to-SQL pipelines** with no agent loop and nobody reading the SQL;
-- **small and local models** used to keep costs down;
-- **large, messy schemas**, where the agent does not know which key is unique or which column
-  has NULLs or a time part. That information is in the data, not in the question, which is
-  exactly what the checker looks at;
-- **SQL written by people**, in dashboards and notebooks, reviewed by nobody.
+Real schemas are another story, as the BIRD results above show: whether a join key is unique,
+whether a column has NULLs or a time part, is information that lives in the data, not in the
+question. That is what `sqlsanity` checks. It matters most for one-shot text-to-SQL pipelines,
+small and local models, large messy schemas, and SQL written by people that nobody reviews.
 
 If you run the traps against a model or a pipeline, open an issue with the result: we'll add
 a results table.
@@ -131,8 +160,9 @@ a results table.
 
 - Parses the query with [sqlglot](https://github.com/tobymao/sqlglot) (any dialect it reads),
   walks every scope (subqueries, CTEs), resolves aliases.
-- Runs small read-only probes: `GROUP BY key HAVING COUNT(*) > 1` for uniqueness, NULL counts in
-  `NOT IN` subqueries, exact and case-insensitive value lookups, a sample of date values.
+- Runs small read-only probes: `GROUP BY key HAVING COUNT(*) > 1` for uniqueness, joined vs
+  distinct row counts, NULL counts in `NOT IN` subqueries, exact and case-insensitive value
+  lookups, a sample of date values. Probes time out after a few seconds on large tables.
 - A single Python file, one dependency, no LLM call, no network.
 
 ## Limits

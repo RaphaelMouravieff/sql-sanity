@@ -31,6 +31,7 @@ import json
 import re
 import sqlite3
 import sys
+import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -99,6 +100,19 @@ class DB:
             return
         self.dialect = "sqlite"
         self.con = sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True)
+        self._deadline = None
+        self.con.set_progress_handler(
+            lambda: 1 if self._deadline and time.monotonic() > self._deadline else 0, 20000)
+
+    def probe(self, sql: str, params: tuple = (), seconds: float = 5.0):
+        """A query run by the checker itself: aborted after `seconds` on SQLite."""
+        if self.dialect != "sqlite":
+            return self.query(sql, params)
+        self._deadline = time.monotonic() + seconds
+        try:
+            return self.query(sql, params)
+        finally:
+            self._deadline = None
 
     # -- raw access
     def query(self, sql: str, params: tuple = ()) -> tuple[list[str], list[tuple]]:
@@ -229,6 +243,7 @@ class Analyzer:
         self.dialect = dialect
         self.findings: list[Finding] = []
         self._seen: set[tuple] = set()
+        self._cache: dict = {}
 
     def add(self, f: Finding) -> None:
         key = (f.code, f.snippet, f.message)
@@ -409,6 +424,58 @@ class Analyzer:
         if multiplied:
             self.check_fanout(scope, multiplied)
 
+    ROWID = {"sqlite": "rowid", "duckdb": "rowid", "postgres": "ctid"}
+
+    def confirm_dup(self, scope: Scope, alias: str) -> tuple[int, int] | None:
+        """Run the query's FROM/JOIN/WHERE and count joined rows vs distinct `alias` rows.
+        Returns (joined_rows, distinct_rows) or None when it cannot be measured."""
+        if not self.db or self.base_table(scope.sources.get(alias)) is None:
+            return None
+        key = ("dup", id(scope.expression), alias)
+        if key in self._cache:
+            return self._cache[key]
+        res = None
+        try:
+            probe = scope.expression.copy()
+            for arg in ("group", "order", "limit", "offset", "having", "distinct", "qualify"):
+                probe.set(arg, None)
+            rid = exp.column(self.ROWID[self.dialect], table=alias)
+            probe.set("expressions", [exp.Count(this=exp.Star()).as_("n"),
+                                      exp.Count(this=exp.Distinct(expressions=[rid])).as_("d")])
+            n, d = self.db.probe(probe.sql(dialect=self.dialect))[1][0]
+            res = (int(n or 0), int(d or 0))
+        except Exception:
+            res = None
+        self._cache[key] = res
+        return res
+
+    @staticmethod
+    def value_columns(agg: exp.Expression):
+        """Columns whose *values* are aggregated (not those only used in CASE/IF conditions)."""
+        for c in agg.find_all(exp.Column):
+            node, in_cond = c.parent, False
+            while node is not None and node is not agg:
+                if isinstance(node, (exp.Predicate, exp.Not, exp.And, exp.Or)):
+                    in_cond = True
+                    break
+                node = node.parent
+            if not in_cond:
+                yield c
+
+    def fanout_finding(self, scope, alias, why, severity, code, msg, fix, snippet):
+        conf = self.confirm_dup(scope, alias)
+        if conf is not None:
+            n, d = conf
+            if n <= d:
+                self.add(Finding(INFO, code, f"{msg} The join could duplicate `{alias}` rows ({why}), "
+                                 "but with these filters it does not on the current data.", "", snippet))
+                return
+            self.add(Finding(severity, code, f"{msg} Confirmed on the data: {n} joined rows for {d} "
+                             f"distinct `{alias}` rows ({why}).", fix, snippet, {"joined": n, "distinct": d}))
+            return
+        self.add(Finding(WARN if severity == HIGH else severity, code,
+                         f"{msg} The join can duplicate `{alias}` rows ({why}).", fix, snippet))
+
     def check_fanout(self, scope: Scope, multiplied: dict[str, str]) -> None:
         sel = scope.expression
         has_agg = False
@@ -421,27 +488,28 @@ class Analyzer:
             if isinstance(agg, exp.Count) and (isinstance(agg.this, exp.Star) or agg.this is None):
                 main = next(iter(scope.sources))
                 if main in multiplied:
-                    self.add(Finding(
-                        WARN, "FANOUT_COUNT",
-                        f"COUNT(*) counts joined rows, not `{main}` rows: {multiplied[main]}.",
+                    self.fanout_finding(
+                        scope, main, multiplied[main], WARN, "FANOUT_COUNT",
+                        f"COUNT(*) counts joined rows, not `{main}` rows.",
                         f"Use COUNT(DISTINCT {main}.<key>) if you mean to count `{main}`, or filter "
-                        "with EXISTS (...) instead of joining.", short(agg, self.dialect)))
+                        "with EXISTS (...) instead of joining.", short(agg, self.dialect))
                 continue
-            aliases = set()
-            for c in agg.find_all(exp.Column):
+            aliases = []
+            for c in self.value_columns(agg):
                 r = self.resolve(c, scope)
-                if r:
-                    aliases.add(r[0])
+                if r and r[0] not in aliases:
+                    aliases.append(r[0])
             hit = [a for a in aliases if a in multiplied]
             if hit:
                 a = hit[0]
                 name = type(agg).__name__.upper()
-                self.add(Finding(
-                    HIGH, "FANOUT_AGGREGATE",
-                    f"{name} over `{a}` columns is inflated by the join: {multiplied[a]}. "
-                    "The same value is counted several times.",
-                    f"Aggregate `{a}` before joining (subquery/CTE grouped by its key), or replace the "
-                    "join with WHERE EXISTS (...).", short(agg, self.dialect)))
+                self.fanout_finding(
+                    scope, a, multiplied[a], HIGH, "FANOUT_AGGREGATE",
+                    f"{name} over `{a}` values is inflated by the join: the same `{a}` row is counted "
+                    "several times.",
+                    f"Aggregate `{a}` before joining (subquery/CTE grouped by its key), use "
+                    "COUNT(DISTINCT ...), or replace the join with WHERE EXISTS (...).",
+                    short(agg, self.dialect))
         if not has_agg and not sel.args.get("distinct") and not sel.args.get("group"):
             projected = set()
             for c in self.nodes(scope, exp.Column):
@@ -451,10 +519,10 @@ class Analyzer:
                         projected.add(r[0])
             if projected and projected <= set(multiplied):
                 a = sorted(projected)[0]
-                self.add(Finding(
-                    WARN, "DUPLICATE_ROWS",
-                    f"The result can list the same `{a}` row several times: {multiplied[a]}.",
-                    "Use SELECT DISTINCT or filter with WHERE EXISTS (...) instead of joining."))
+                self.fanout_finding(
+                    scope, a, multiplied[a], WARN, "DUPLICATE_ROWS",
+                    f"The result lists the same `{a}` row several times.",
+                    "Use SELECT DISTINCT or filter with WHERE EXISTS (...) instead of joining.", "")
 
     def is_anti_join(self, scope: Scope, right: str, where: exp.Where | None) -> bool:
         """LEFT JOIN r ... WHERE r.col IS NULL (with no other filter on r)."""
@@ -557,7 +625,16 @@ class Analyzer:
             return bool(branches) and all(b is not None and self.is_int(b, scope) for b in branches)
         if isinstance(node, exp.Column):
             ci = self.col_info(node, scope)
-            return bool(ci and any(t in ci[1]["type"] for t in INT_TYPES))
+            if not (ci and any(t in ci[1]["type"] for t in INT_TYPES)):
+                return False
+            if self.dialect == "sqlite":  # declared INTEGER does not mean the values are integers
+                try:
+                    _, rows = self.db.probe(f"SELECT 1 FROM {qi(ci[0])} WHERE typeof({qi(ci[1]['name'])}) "
+                                            "NOT IN ('integer', 'null') LIMIT 1")
+                    return not rows
+                except Exception:
+                    return True
+            return True
         return False
 
     def check_int_division(self, scope: Scope) -> None:
