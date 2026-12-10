@@ -1,0 +1,66 @@
+[
+  {
+    "id": "fanout_sum",
+    "question": "What was the total revenue (in euros) of orders that were shipped?",
+    "naive_sql": "SELECT SUM(o.total_cents) / 100.0 AS revenue_eur FROM orders o JOIN shipments s ON s.order_id = o.id",
+    "correct_sql": "SELECT SUM(o.total_cents) / 100.0 AS revenue_eur FROM orders o WHERE EXISTS (SELECT 1 FROM shipments s WHERE s.order_id = o.id)",
+    "expected": ["FANOUT_AGGREGATE"],
+    "why": "Some orders ship in several parcels, so the join repeats them."
+  },
+  {
+    "id": "fanout_count",
+    "question": "How many orders contain at least one Electronics product?",
+    "naive_sql": "SELECT COUNT(*) AS n_orders FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE p.category = 'Electronics'",
+    "correct_sql": "SELECT COUNT(DISTINCT o.id) AS n_orders FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE p.category = 'Electronics'",
+    "expected": ["FANOUT_COUNT"],
+    "why": "COUNT(*) counts order lines, not orders."
+  },
+  {
+    "id": "not_in_null",
+    "question": "How many customers have never referred anyone?",
+    "naive_sql": "SELECT COUNT(*) AS n FROM customers WHERE id NOT IN (SELECT referred_by FROM customers)",
+    "correct_sql": "SELECT COUNT(*) AS n FROM customers c WHERE NOT EXISTS (SELECT 1 FROM customers r WHERE r.referred_by = c.id)",
+    "expected": ["NOT_IN_NULL"],
+    "why": "referred_by is NULL for organic customers, and NOT IN (..., NULL) is never true."
+  },
+  {
+    "id": "value_mismatch",
+    "question": "How many customers are based in france?",
+    "naive_sql": "SELECT COUNT(*) AS n FROM customers WHERE country = 'france'",
+    "correct_sql": "SELECT COUNT(*) AS n FROM customers WHERE country = 'France'",
+    "expected": ["VALUE_NOT_FOUND"],
+    "why": "The data says 'France', with a capital F."
+  },
+  {
+    "id": "int_division",
+    "question": "What share of orders were refunded (as a fraction)?",
+    "naive_sql": "SELECT SUM(CASE WHEN status = 'refunded' THEN 1 ELSE 0 END) / COUNT(*) AS refund_rate FROM orders",
+    "correct_sql": "SELECT ROUND(1.0 * SUM(CASE WHEN status = 'refunded' THEN 1 ELSE 0 END) / COUNT(*), 4) AS refund_rate FROM orders",
+    "expected": ["INTEGER_DIVISION"],
+    "why": "Integer divided by integer is truncated to 0."
+  },
+  {
+    "id": "date_upper_bound",
+    "question": "What was the revenue (in euros) of paid orders placed in December 2024?",
+    "naive_sql": "SELECT SUM(total_cents) / 100.0 AS revenue_eur FROM orders WHERE status = 'paid' AND ordered_at BETWEEN '2024-12-01' AND '2024-12-31'",
+    "correct_sql": "SELECT SUM(total_cents) / 100.0 AS revenue_eur FROM orders WHERE status = 'paid' AND ordered_at >= '2024-12-01' AND ordered_at < '2025-01-01'",
+    "expected": ["DATE_UPPER_BOUND"],
+    "why": "ordered_at has a time part, so '2024-12-31 18:04:00' > '2024-12-31' and the last day is dropped."
+  },
+  {
+    "id": "left_join_filtered",
+    "question": "How many customers have no paid order?",
+    "naive_sql": "SELECT COUNT(*) AS n FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' AND o.id IS NULL",
+    "correct_sql": "SELECT COUNT(*) AS n FROM customers c LEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'paid' WHERE o.id IS NULL",
+    "expected": ["LEFT_JOIN_FILTERED"],
+    "why": "The WHERE filter on the right table removes exactly the unmatched customers we wanted."
+  },
+  {
+    "id": "equals_null",
+    "question": "How many customers have an unknown country?",
+    "naive_sql": "SELECT COUNT(*) AS n FROM customers WHERE country = NULL",
+    "correct_sql": "SELECT COUNT(*) AS n FROM customers WHERE country IS NULL",
+    "expected": ["EQUALS_NULL"],
+    "why": "= NULL is never true."
+  }
+]

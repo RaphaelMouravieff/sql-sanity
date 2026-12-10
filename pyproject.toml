@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-sanity"
+version = "0.1.0"
+description = "Catch SQL that runs fine and returns the wrong number: a data-aware checker and an Agent Skill for Claude Code, Codex and Cursor."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Raphaël Mouravieff" }]
+requires-python = ">=3.9"
+dependencies = ["sqlglot>=25"]
+keywords = ["sql", "text-to-sql", "linter", "llm", "agents", "claude-code", "agent-skills", "data-quality"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Database",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+duckdb = ["duckdb>=1.0"]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest", "duckdb>=1.0", "psycopg[binary]>=3.1"]
+
+[project.scripts]
+sqlsanity = "sqlsanity:main"
+
+[project.urls]
+Homepage = "https://github.com/RaphaelMouravieff/sql-sanity"
+
+[tool.setuptools]
+package-dir = { "" = "plugins/sql-sanity/skills/sql-sanity/scripts" }
+py-modules = ["sqlsanity"]

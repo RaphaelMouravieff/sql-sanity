@@ -1,0 +1,10 @@
+{
+  "name": "sql-sanity",
+  "version": "0.1.0",
+  "description": "Stop your agent from returning confident wrong numbers: a SQL skill + read-only checker for join fan-out, NULL traps, unmatched values, integer division and date bugs.",
+  "author": { "name": "Raphaël Mouravieff" },
+  "homepage": "https://github.com/RaphaelMouravieff/sql-sanity",
+  "repository": "https://github.com/RaphaelMouravieff/sql-sanity",
+  "license": "MIT",
+  "keywords": ["sql", "text-to-sql", "data", "analytics", "agents", "evaluation"]
+}

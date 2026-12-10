@@ -1,0 +1,12 @@
+{
+  "name": "sql-sanity",
+  "description": "SQL sanity skill for AI agents",
+  "owner": { "name": "Raphaël Mouravieff" },
+  "plugins": [
+    {
+      "name": "sql-sanity",
+      "source": "./plugins/sql-sanity",
+      "description": "Stop your agent from returning confident wrong numbers from SQL."
+    }
+  ]
+}
