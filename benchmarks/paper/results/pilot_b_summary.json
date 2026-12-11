@@ -1,0 +1,114 @@
+{
+ "full/all_common": {
+  "n": 110,
+  "kappa": 0.594,
+  "kappa_95ci": [
+   0.453,
+   0.73
+  ],
+  "salus_error_rate": 0.573,
+  "arcwise_error_rate": 0.4,
+  "both_error": 42,
+  "salus_only": 21,
+  "arcwise_only": 2,
+  "both_correct": 45
+ },
+ "full/not_reworded": {
+  "n": 83,
+  "kappa": 0.655,
+  "kappa_95ci": [
+   0.491,
+   0.804
+  ],
+  "salus_error_rate": 0.47,
+  "arcwise_error_rate": 0.325,
+  "both_error": 26,
+  "salus_only": 13,
+  "arcwise_only": 1,
+  "both_correct": 43
+ },
+ "full/GT_RS_200": {
+  "n": 77,
+  "kappa": 0.463,
+  "kappa_95ci": [
+   0.267,
+   0.658
+  ],
+  "salus_error_rate": 0.39,
+  "arcwise_error_rate": 0.208,
+  "both_error": 14,
+  "salus_only": 16,
+  "arcwise_only": 2,
+  "both_correct": 45
+ },
+ "full/GT_RS_200_not_reworded": {
+  "n": 63,
+  "kappa": 0.521,
+  "kappa_95ci": [
+   0.275,
+   0.751
+  ],
+  "salus_error_rate": 0.302,
+  "arcwise_error_rate": 0.159,
+  "both_error": 9,
+  "salus_only": 10,
+  "arcwise_only": 1,
+  "both_correct": 43
+ },
+ "minidev/all_common": {
+  "n": 110,
+  "kappa": 0.594,
+  "kappa_95ci": [
+   0.453,
+   0.73
+  ],
+  "salus_error_rate": 0.573,
+  "arcwise_error_rate": 0.4,
+  "both_error": 42,
+  "salus_only": 21,
+  "arcwise_only": 2,
+  "both_correct": 45
+ },
+ "minidev/not_reworded": {
+  "n": 83,
+  "kappa": 0.655,
+  "kappa_95ci": [
+   0.491,
+   0.804
+  ],
+  "salus_error_rate": 0.47,
+  "arcwise_error_rate": 0.325,
+  "both_error": 26,
+  "salus_only": 13,
+  "arcwise_only": 1,
+  "both_correct": 43
+ },
+ "minidev/GT_RS_200": {
+  "n": 77,
+  "kappa": 0.463,
+  "kappa_95ci": [
+   0.267,
+   0.658
+  ],
+  "salus_error_rate": 0.39,
+  "arcwise_error_rate": 0.208,
+  "both_error": 14,
+  "salus_only": 16,
+  "arcwise_only": 2,
+  "both_correct": 45
+ },
+ "minidev/GT_RS_200_not_reworded": {
+  "n": 63,
+  "kappa": 0.521,
+  "kappa_95ci": [
+   0.275,
+   0.751
+  ],
+  "salus_error_rate": 0.302,
+  "arcwise_error_rate": 0.159,
+  "both_error": 9,
+  "salus_only": 10,
+  "arcwise_only": 1,
+  "both_correct": 43
+ }
+}

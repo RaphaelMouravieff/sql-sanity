@@ -1,0 +1,112 @@
+{
+ "flag_all": {
+  "models": 7,
+  "models_meeting_go": 7,
+  "decision": "GO",
+  "pooled": {
+   "n": 12272,
+   "wrong": 5339,
+   "flagged": 1092,
+   "flagged_wrong": 1003,
+   "recall": 0.1879,
+   "precision": 0.9185
+  }
+ },
+ "flag_sem": {
+  "models": 7,
+  "models_meeting_go": 7,
+  "decision": "GO",
+  "pooled": {
+   "n": 12272,
+   "wrong": 5339,
+   "flagged": 974,
+   "flagged_wrong": 885,
+   "recall": 0.1658,
+   "precision": 0.9086
+  }
+ },
+ "baseline_empty": {
+  "models": 7,
+  "models_meeting_go": 7,
+  "decision": "GO",
+  "pooled": {
+   "n": 12272,
+   "wrong": 5339,
+   "flagged": 1434,
+   "flagged_wrong": 1421,
+   "recall": 0.2662,
+   "precision": 0.9909
+  }
+ },
+ "flag_sem_not_empty": {
+  "models": 7,
+  "models_meeting_go": 6,
+  "decision": "GO",
+  "pooled": {
+   "n": 12272,
+   "wrong": 5339,
+   "flagged": 442,
+   "flagged_wrong": 353,
+   "recall": 0.0661,
+   "precision": 0.7986
+  }
+ },
+ "flag_sem_or_empty": {
+  "models": 7,
+  "models_meeting_go": 7,
+  "decision": "GO",
+  "pooled": {
+   "n": 12272,
+   "wrong": 5339,
+   "flagged": 1876,
+   "flagged_wrong": 1774,
+   "recall": 0.3323,
+   "precision": 0.9456
+  }
+ },
+ "confirmed_gold_errors_56": {
+  "systems": 21,
+  "tasks_where_at_least_one_system_reproduces_wrong_gold": 40,
+  "mean_systems_reproducing": 4.61,
+  "per_system_reproduction_count": {
+   "frontier:claude": 6,
+   "frontier:gemini": 13,
+   "frontier:gpt4o": 8,
+   "frontier:gpt5": 2,
+   "jin:CSC-SQL-32B": 32,
+   "jin:CSC-SQL-7B": 32,
+   "jin:CodeS-15B+ev": 27,
+   "jin:CodeS-7B+ev": 24,
+   "jin:DAIL-SQL-gpt4": 12,
+   "jin:GSR": 8,
+   "jin:RSL-SQL-deepseek": 10,
+   "jin:RSL-SQL-gpt4o": 7,
+   "jin:TA-SQL": 17,
+   "legacy:gpt4o_old": 8,
+   "legacy:gpt4omini": 6,
+   "legacy:haiku": 3,
+   "legacy:haiku3": 11,
+   "nov:claude": 6,
+   "nov:gemini": 13,
+   "nov:gpt4o": 7,
+   "nov:gpt5": 6
+  },
+  "distribution_n_systems_reproducing": {
+   "0.0": 16,
+   "1.0": 1,
+   "2.0": 5,
+   "3.0": 5,
+   "4.0": 2,
+   "5.0": 7,
+   "6.0": 4,
+   "7.0": 1,
+   "8.0": 4,
+   "9.0": 3,
+   "10.0": 1,
+   "11.0": 1,
+   "12.0": 2,
+   "13.0": 2,
+   "14.0": 2
+  }
+ }
+}

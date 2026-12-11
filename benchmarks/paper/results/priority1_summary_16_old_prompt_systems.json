@@ -1,0 +1,154 @@
+{
+ "all": {
+  "tau_old_vs_nov": {
+   "tau": 0.908,
+   "ci95": [
+    0.845,
+    0.967
+   ]
+  },
+  "tau_old_vs_off24": {
+   "tau": 0.975,
+   "ci95": [
+    0.929,
+    1.0
+   ]
+  },
+  "tau_off24_vs_nov": {
+   "tau": 0.883,
+   "ci95": [
+    0.828,
+    0.95
+   ]
+  },
+  "n_systems": 16,
+  "order_flips_old_to_nov": 5,
+  "order_flips_confident_both_95": 0.0,
+  "flips": [
+   {
+    "a": "frontier:claude",
+    "b": "jin:CSC-SQL-7B",
+    "old_gap": -2.22,
+    "nov_gap": 0.72,
+    "boot_conf_old": 0.978,
+    "boot_conf_nov": 0.736
+   },
+   {
+    "a": "frontier:claude",
+    "b": "jin:RSL-SQL-gpt4o",
+    "old_gap": -1.17,
+    "nov_gap": 0.85,
+    "boot_conf_old": 0.87,
+    "boot_conf_nov": 0.8
+   },
+   {
+    "a": "jin:CodeS-15B+ev",
+    "b": "legacy:haiku",
+    "old_gap": 1.69,
+    "nov_gap": -0.85,
+    "boot_conf_old": 0.894,
+    "boot_conf_nov": 0.71
+   },
+   {
+    "a": "jin:CodeS-7B+ev",
+    "b": "legacy:haiku",
+    "old_gap": 0.2,
+    "nov_gap": -2.54,
+    "boot_conf_old": 0.559,
+    "boot_conf_nov": 0.959
+   },
+   {
+    "a": "jin:TA-SQL",
+    "b": "legacy:haiku",
+    "old_gap": 0.98,
+    "nov_gap": -1.24,
+    "boot_conf_old": 0.78,
+    "boot_conf_nov": 0.836
+   }
+  ]
+ },
+ "no_replaced_89": {
+  "tau_old_vs_nov": {
+   "tau": 0.883,
+   "ci95": [
+    0.817,
+    0.95
+   ]
+  },
+  "tau_old_vs_off24": {
+   "tau": 0.967,
+   "ci95": [
+    0.917,
+    1.0
+   ]
+  },
+  "tau_off24_vs_nov": {
+   "tau": 0.85,
+   "ci95": [
+    0.795,
+    0.933
+   ]
+  },
+  "n_systems": 16,
+  "order_flips_old_to_nov": 7,
+  "order_flips_confident_both_95": 0.0,
+  "flips": [
+   {
+    "a": "frontier:claude",
+    "b": "jin:CSC-SQL-7B",
+    "old_gap": -2.56,
+    "nov_gap": 0.83,
+    "boot_conf_old": 0.984,
+    "boot_conf_nov": 0.744
+   },
+   {
+    "a": "frontier:claude",
+    "b": "jin:RSL-SQL-gpt4o",
+    "old_gap": -1.18,
+    "nov_gap": 0.9,
+    "boot_conf_old": 0.875,
+    "boot_conf_nov": 0.792
+   },
+   {
+    "a": "frontier:gpt4o",
+    "b": "frontier:gpt5",
+    "old_gap": 0.48,
+    "nov_gap": -0.83,
+    "boot_conf_old": 0.672,
+    "boot_conf_nov": 0.758
+   },
+   {
+    "a": "jin:CodeS-15B+ev",
+    "b": "legacy:haiku",
+    "old_gap": 2.15,
+    "nov_gap": -0.97,
+    "boot_conf_old": 0.934,
+    "boot_conf_nov": 0.744
+   },
+   {
+    "a": "jin:CodeS-7B+ev",
+    "b": "jin:TA-SQL",
+    "old_gap": 0.35,
+    "nov_gap": -1.45,
+    "boot_conf_old": 0.591,
+    "boot_conf_nov": 0.875
+   },
+   {
+    "a": "jin:CodeS-7B+ev",
+    "b": "legacy:haiku",
+    "old_gap": 0.62,
+    "nov_gap": -2.77,
+    "boot_conf_old": 0.662,
+    "boot_conf_nov": 0.968
+   },
+   {
+    "a": "jin:TA-SQL",
+    "b": "legacy:haiku",
+    "old_gap": 0.28,
+    "nov_gap": -1.31,
+    "boot_conf_old": 0.574,
+    "boot_conf_nov": 0.83
+   }
+  ]
+ }
+}

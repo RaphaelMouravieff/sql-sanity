@@ -1,0 +1,111 @@
+task_id,db_id,in_GT_RS_200,reworded,salus_error,salus_error_type,arcwise_error_full,exec_status_full,arcwise_error_minidev,exec_status_minidev,arcwise_sql_text_changed,question
+39,california_schools,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What is the average number of test takers from Fresno schools that opened between 1/1/1980 and 12/31/1980?
+50,california_schools,1,0,0,,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,What is the postal street address for the school with the 7th highest Math average? Indicate the school's name.
+82,california_schools,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,What is the grade span offered in the school with the highest longitude?
+87,california_schools,1,1,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"What are the valid e-mail addresses of the administrator of the school located in the San Bernardino county, City of San Bernardino City Unified that opened between 1/1/2009 to 12/31/2010 whose school types are public Intermediate/Middle Schools and Unified Schools?"
+93,financial,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,How many male customers who are living in North Bohemia have average salary greater than 8000?
+94,financial,1,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"List out the account numbers of female clients who are oldest and has lowest average salary, calculate the gap between this lowest average salary with the highest average salary?"
+98,financial,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement."
+99,financial,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"Among the accounts who have loan validity more than 12 months, list out the accounts that have the highest approved amount and have account opening date in 1993."
+128,financial,1,1,1,Query Ambiguity,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"List the top nine districts, by descending order, from the highest to the lowest, the number of female account holders."
+129,financial,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Which are the top ten withdrawals (non-credit card) by district names for the month of January 1996?
+145,financial,0,1,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"Who are the account holder identification numbers whose who have transactions on the credit card with the amount is less than the average, in 1998?"
+149,financial,0,0,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,"Please list the account types that are not eligible for loans, and the average income of residents in the district where the account is located exceeds $8000 but is no more than $9000."
+189,financial,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Name the account numbers of female clients who are oldest and have lowest average salary?
+213,toxicology,1,0,1,Incorrect Assumption,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,What type of bond is there between the atoms TR004_8 and TR004_20?
+227,toxicology,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What is the percentage of molecules that are carcinogenic? Please provide your answer as a percentage with three decimal places.
+228,toxicology,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,How much of the hydrogen in molecule TR206 is accounted for? Please provide your answer as a percentage with four decimal places.
+239,toxicology,1,0,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,How many connections does the atom 19 have?
+255,toxicology,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What proportion of single bonds are carcinogenic? Please provide your answer as a percentage with five decimal places.
+281,toxicology,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Tally the toxicology element of the 4th atom of each molecule that was carcinogenic.
+341,card_games,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,What are the borderless cards available without powerful foils?
+349,card_games,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Name the card and artist with the most ruling information. Also state if the card is a promotional printing.
+368,card_games,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What is the percentage of borderless cards?
+377,card_games,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"How many cards with original type of ""Summon - Angel"" have subtype other than ""Angel""?"
+397,card_games,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"What is the mana cost of cards with a normal layout, a 2003 frame version, with a black border color, and available in paper and mtgo?"
+416,card_games,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,What percentage of cards without power are in French?
+424,card_games,1,0,1,Query Ambiguity,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What proportion of cards do not have a text box with a normal layout?
+462,card_games,0,0,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"What's the Italian name of the set of cards with ""Ancestor's Chosen"" is in?"
+469,card_games,1,1,0,,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"Did the set of cards with ""Angel of Mercy"" appear on Magic: The Gathering Online? Answer by 'YES' or 'NO' for each record."
+484,card_games,1,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Please list the Italian names of the cards in the set Coldsnap with the highest converted mana cost.
+528,card_games,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,List the names of all the cards in the set Hour of Devastation and find the formats in which these cards are legal.
+529,card_games,1,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Find and list the names of sets which doesn't have Japanese translation but have Korean translation.
+530,card_games,0,1,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,List all the frame styles and cards Allen Williams worked on and find any banned cards if there are any.
+544,codebase_community,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"What is the display name of the user who last edited the post ""Examples for teaching: Correlation does not mean causation""?"
+555,codebase_community,1,0,1,Data Inconsistency,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What is the average score of the posts owned by the user csgillespie?
+571,codebase_community,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"For the user No.24, how many times is the number of his/her posts compared to his/her votes?"
+584,codebase_community,1,1,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Write all the comments left by users who edited the post titled 'Why square the difference instead of taking the absolute value in standard deviation?'
+586,codebase_community,1,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Which user added a bounty amount of 50 to the post title mentioning variance?
+592,codebase_community,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,How many users are awarded with more than 5 badges?
+604,codebase_community,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What is the average of the up votes and the average user age for users creating more than 10 posts?
+633,codebase_community,1,0,1,Data Inconsistency,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,Which post by slashnick has the most answers count? State the post ID.
+637,codebase_community,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,State all the tags used by Mark Meckes in his posts that doesn't have comments.
+683,codebase_community,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,What is the percentage of posts whose owners had a reputation of over 1000 in 2011?
+687,codebase_community,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,How many comments were added to the post with the highest score?
+694,codebase_community,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Provide the text of the latest 10 comments to the post with the title 'Analysing wind data with R' and the display name of the user who left it.
+707,codebase_community,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"Among the posts with views ranging from 100 to 150, what is the comment with the highest score?"
+710,codebase_community,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"In posts with 1 comment, how many of the comments have 0 score?"
+716,codebase_community,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"Among the comments with scores between 5 to 10, what is the percentage of the users with 0 up votes?"
+719,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"Among the superheroes with the super power of ""Super Strength"", how many of them have a height of over 200cm?"
+724,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Please list the superhero names of all the superheroes that have blue eyes and blond hair.
+728,superhero,1,1,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"Rank superheroes from Marvel Comics by their eye color popularity, starting with the most common color."
+730,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,List the superheroes from Marvel Comics who have the super power of 'Super Strength'.
+732,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Which publisher published the slowest superhero?
+739,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What are the names of the superheroes with the power of death touch?
+740,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,How many female superheroes have a strength value of 100?
+743,superhero,1,0,1,Query Ambiguity,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,What is the percentage of superheroes who act in their own self-interest or make decisions based on their own moral code? Indicate how many of the said superheroes were published by Marvel Comics.
+744,superhero,1,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"Between DC and Marvel Comics, which publisher has published more superheroes? Find the difference in the number of superheroes they have published."
+745,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Give the publisher ID of Star Trek.
+753,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"Among the superheroes with height from 170 to 190, list the names of the superheroes with no eye color."
+758,superhero,1,0,1,Incorrect Assumption,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Provide the hair colour of the human superhero who is 185 cm tall.
+760,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"In superheroes with height between 150 to 180, what is the percentage of heroes published by Marvel Comics?"
+766,superhero,1,1,1,Incorrect Assumption,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,What is the hero's full name with the highest attribute in strength?
+782,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,List the heroes' names whose eyes and hair colours are both black.
+786,superhero,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,How many heroes have the highest attribute value in strength?
+846,formula_1,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Please list the reference names of the drivers who are eliminated in the first period in race number 20.
+847,formula_1,0,0,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,What is the surname of the driver with the best lap time in race number 19 in the second qualifying period?
+866,formula_1,1,1,1,Incorrect Assumption,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Who was the player that got the lap time of 0:01:27 in the race No. 161? Show his introduction website.
+877,formula_1,1,1,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"For all the drivers who finished the game in race No. 872, who is the youngest? Show the full names."
+879,formula_1,1,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"For the driver who set the fastest lap speed, what is his nationality?"
+881,formula_1,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"For the drivers who took part in the race in 1983/7/16, what's their race completion rate?"
+884,formula_1,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,List the names of all races that occurred in the earliest recorded year and month.
+896,formula_1,1,0,1,Data Inconsistency,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Calculate the percentage whereby Hamilton was not at the 1st track of the the f1 circuit since 2010.
+904,formula_1,1,0,1,Incorrect Evidence,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,State the race and year of race in which Michael Schumacher had his fastest lap.
+906,formula_1,1,1,1,Incorrect Evidence,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Which was Lewis Hamilton first race? What was his points recorded for his first race event?
+928,formula_1,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Which driver ranked the first in the Canadian Grand Prix in 2007? Please give his reference name.
+931,formula_1,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What was the fastest lap speed among all drivers in the 2009 Spanish Grand Prix?
+933,formula_1,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What was Lewis Hamilton's final rank in the 2008 Chinese Grand Prix?
+937,formula_1,1,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,What's the finish time for the driver who ranked second in 2008's AustChineseralian Grand Prix?
+963,formula_1,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,How many French drivers who obtain the laptime less than 02:00.00?
+1030,european_football_2,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Give the name of the league had the most matches end as draw in the 2016 season?
+1032,european_football_2,1,0,1,Incorrect Assumption,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Give the name of the league with the highest matches of all time and how many matches were played in the said league.
+1037,european_football_2,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"Calculate the percentage of players who prefer left foot, who were born between 1987 and 1992."
+1040,european_football_2,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,List the top 10 players' names whose heights are above 180 in descending order of average heading accuracy.
+1042,european_football_2,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,List the name of leagues in which the average goals by the home team is higher than the away team in the 2009/2010 season.
+1057,european_football_2,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Calculate the average home team goal in the 2010/2011 season in the country of Poland.
+1058,european_football_2,1,1,1,Query Ambiguity,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Who has the highest average finishing rate between the highest and shortest football player?
+1079,european_football_2,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Which player is the tallest?
+1113,european_football_2,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"For the team ""Hannover 96"", what was its defence aggression class on 2015/9/10?"
+1135,european_football_2,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Please provide top five football players' IDs who are among the lowest potential players and prefer to use the right foot when attacking.
+1149,thrombosis_prediction,1,0,1,Query Ambiguity,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Are there more in-patient or outpatient who were male? What is the deviation in percentage?
+1157,thrombosis_prediction,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"For patients with severe degree of thrombosis, list their ID, sex and disease the patient is diagnosed with."
+1208,thrombosis_prediction,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Provide IDs for male patients with ALT glutamic pylvic transaminase (GPT) that have history of ALT glutamic pylvic transaminase (GPT) exceed the normal range.
+1242,thrombosis_prediction,1,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"For laboratory examinations take in 1984, list all patients below 50 years old with normal platelet level."
+1243,thrombosis_prediction,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"For all patients who are older than 55 years old, what is the percentage of female who has abnormal prothrombin time (PT)?"
+1247,thrombosis_prediction,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"Among the male patients who have a normal level of white blood cells, how many of them have an abnormal fibrinogen level?"
+1251,thrombosis_prediction,1,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,How many patients with an Ig G higher than normal?
+1254,thrombosis_prediction,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,How many patients with a normal Ig A level came to the hospital after 1990/1/1?
+1256,thrombosis_prediction,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,How many patients with a abnormal C-reactive protein don't have their data recorded?
+1322,student_club,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,"Among the events attended by more than 10 members of the Student_Club, how many of them are meetings?"
+1361,student_club,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,What is the total cost of the pizzas for all the events?
+1389,student_club,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Which event has the lowest cost?
+1392,student_club,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,Indicate the top source of funds received in September 2019 based on their amount.
+1404,student_club,0,1,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Identify the type of expenses and their total value approved for 'October Meeting' event.
+1411,student_club,1,0,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,State what kind of expenses that Sacha Harrison incurred?
+1464,student_club,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,Write the full names of students who received funds on the date of 9/9/2019 and include the amount received.
+1483,debit_card_specializing,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,How much did customer 6 consume in total between August and November 2013?
+1484,debit_card_specializing,1,0,0,,0,gold:ok/fix:ok,0,gold:ok/fix:ok,0,"How many more ""discount"" gas stations does the Czech Republic have compared to Slovakia?"
+1500,debit_card_specializing,1,1,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,"Please list the product description of the products consumed in September, 2013."
+1501,debit_card_specializing,1,1,1,Incorrect SQL,0,gold:ok/fix:ok,0,gold:ok/fix:ok,1,"Please list the countries of the gas stations with transactions taken place in June, 2013."
+1525,debit_card_specializing,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,What is the percentage of the customers who used EUR in 2012/8/25?
+1531,debit_card_specializing,0,0,1,Incorrect SQL,1,gold:ok/fix:ok,1,gold:ok/fix:ok,1,Who is the top spending customer and how much is the average price per single item purchased by this customer? What currency was being used?

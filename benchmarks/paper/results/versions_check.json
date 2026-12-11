@@ -1,0 +1,203 @@
+{
+ "frontier_vs": {
+  "official_dev_zip_20240627": {
+   "gold_sql_identical": 1490,
+   "question_identical": 1504
+  },
+  "SALUS_sqld_dev": {
+   "gold_sql_identical": 1534,
+   "question_identical": 1534
+  },
+  "BIRD_1106_dev": {
+   "gold_sql_identical": 1060,
+   "question_identical": 1325
+  }
+ },
+ "nov_4agent_vs": {
+  "official_dev_zip_20240627": {
+   "gold_sql_identical": 1083,
+   "question_identical": 1353
+  },
+  "SALUS_sqld_dev": {
+   "gold_sql_identical": 1060,
+   "question_identical": 1325
+  },
+  "BIRD_1106_dev": {
+   "gold_sql_identical": 1534,
+   "question_identical": 1534
+  }
+ },
+ "frontier_vs_official_tasks_differing": [
+  37,
+  68,
+  80,
+  81,
+  82,
+  92,
+  189,
+  231,
+  237,
+  244,
+  250,
+  270,
+  271,
+  272,
+  280,
+  288,
+  289,
+  299,
+  323,
+  342,
+  432,
+  465,
+  469,
+  473,
+  476,
+  484,
+  494,
+  515,
+  531,
+  565,
+  610,
+  621,
+  694,
+  736,
+  766,
+  769,
+  802,
+  810,
+  828,
+  832,
+  847,
+  874,
+  877,
+  906,
+  908,
+  938,
+  1020,
+  1022,
+  1026,
+  1028,
+  1034,
+  1078,
+  1090,
+  1123,
+  1141,
+  1177,
+  1205,
+  1213,
+  1217,
+  1223,
+  1253,
+  1284,
+  1290,
+  1318,
+  1365,
+  1388,
+  1389,
+  1399,
+  1517,
+  1529
+ ],
+ "on_those_tasks_nov_equals": {
+  "official": 40,
+  "frontier": 17
+ },
+ "db_tables_differing_official_vs_minidev": {
+  "california_schools": {
+   "satscores": {
+    "rows_official": 2269,
+    "rows_minidev": 2269
+   }
+  },
+  "card_games": {},
+  "codebase_community": {},
+  "debit_card_specializing": {},
+  "european_football_2": {
+   "Player": {
+    "rows_official": 11060,
+    "rows_minidev": 11060
+   }
+  },
+  "financial": {},
+  "formula_1": {
+   "races": {
+    "rows_official": 976,
+    "rows_minidev": 954
+   },
+   "lapTimes": {
+    "rows_official": 420369,
+    "rows_minidev": 400524
+   },
+   "pitStops": {
+    "rows_official": 6070,
+    "rows_minidev": 5815
+   },
+   "qualifying": {
+    "rows_official": 7397,
+    "rows_minidev": 6967
+   },
+   "results": {
+    "rows_official": 23657,
+    "rows_minidev": 23179
+   }
+  },
+  "student_club": {},
+  "superhero": {},
+  "thrombosis_prediction": {
+   "Examination": {
+    "rows_official": 806,
+    "rows_minidev": 106
+   }
+  },
+  "toxicology": {
+   "atom": {
+    "rows_official": 12333,
+    "rows_minidev": 9111
+   },
+   "bond": {
+    "rows_official": 12379,
+    "rows_minidev": 9156
+   },
+   "connected": {
+    "rows_official": 24758,
+    "rows_minidev": 18312
+   }
+  }
+ },
+ "nov_recorded_gold_reproduced_on_tasks_of_changed_dbs": {
+  "official=True, minidev=True": 610,
+  "official=True, minidev=False": 83,
+  "official=False, minidev=False": 7
+ },
+ "task_1280": {
+  "question": "How many male patients have their glutamic oxaloacetic transaminase in the normal range?",
+  "nov_gold_sql": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE T2.GOT < 60 AND T1.SEX = 'M'",
+  "nov_gold_same_as_old": true,
+  "recorded_by_SALUS": [
+   [
+    1924
+   ]
+  ],
+  "nov_gold_on_official_dbs": [
+   [
+    1924
+   ]
+  ],
+  "nov_gold_on_minidev_dbs": [
+   [
+    1924
+   ]
+  ],
+  "distinct_patients_official": [
+   [
+    45
+   ]
+  ],
+  "distinct_patients_minidev": [
+   [
+    45
+   ]
+  ]
+ }
+}
