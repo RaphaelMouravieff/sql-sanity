@@ -1,0 +1,25 @@
+\begin{tabular}{llrrrr}
+\toprule
+System & Group & EX dev & EX 132 correct & Match 68 erroneous & Reproduced /56 \\
+\midrule
+CSC-SQL-32B & BIRD-specific & 70.3 & 89.4 & 35.3 & 32 \\
+CSC-SQL-7B & BIRD-specific & 68.2 & 80.3 & 44.1 & 32 \\
+RSL-SQL-gpt4o & BIRD-specific & 67.1 & 89.4 & 32.4 & 7 \\
+GSR & BIRD-specific & 66.0 & 87.1 & 29.4 & 8 \\
+RSL-SQL-deepseek & BIRD-specific & 63.2 & 79.5 & 32.4 & 10 \\
+CodeS-15B+ev & BIRD-specific & 55.7 & 67.4 & 29.4 & 27 \\
+TA-SQL & BIRD-specific & 55.0 & 71.2 & 33.8 & 17 \\
+CodeS-7B+ev & BIRD-specific & 54.2 & 68.9 & 25.0 & 24 \\
+DAIL-SQL-gpt4 & BIRD-specific & 45.9 & 55.3 & 20.6 & 12 \\
+claude & general & 66.0 & 90.2 & 26.5 & 6 \\
+gemini & general & 62.8 & 81.1 & 25.0 & 13 \\
+gpt4o & general & 57.8 & 78.8 & 23.5 & 8 \\
+gpt5 & general & 57.8 & 80.3 & 16.2 & 2 \\
+haiku & general & 54.0 & 76.5 & 23.5 & 3 \\
+gpt4omini & general & 49.9 & 67.4 & 19.1 & 6 \\
+haiku3 & general & 45.8 & 67.4 & 19.1 & 11 \\
+\midrule
+Mean BIRD-specific & & 60.6 & 76.5 & 31.4 & 18.8 \\
+Mean general & & 56.3 & 77.4 & 21.8 & 7.0 \\
+\bottomrule
+\end{tabular}

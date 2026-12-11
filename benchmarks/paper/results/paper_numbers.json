@@ -1,0 +1,344 @@
+{
+ "n_tasks": {
+  "correct": 132,
+  "erroneous": 68
+ },
+ "n_confirmed_errors": 56,
+ "table1": {
+  "systems": {
+   "frontier:claude": {
+    "group": "general",
+    "ex_dev": 66.0,
+    "ex_132": 90.2,
+    "match_68": 26.5,
+    "reproduced_56": 6
+   },
+   "frontier:gemini": {
+    "group": "general",
+    "ex_dev": 62.8,
+    "ex_132": 81.1,
+    "match_68": 25.0,
+    "reproduced_56": 13
+   },
+   "frontier:gpt4o": {
+    "group": "general",
+    "ex_dev": 57.8,
+    "ex_132": 78.8,
+    "match_68": 23.5,
+    "reproduced_56": 8
+   },
+   "frontier:gpt5": {
+    "group": "general",
+    "ex_dev": 57.8,
+    "ex_132": 80.3,
+    "match_68": 16.2,
+    "reproduced_56": 2
+   },
+   "jin:CSC-SQL-32B": {
+    "group": "BIRD-specific",
+    "ex_dev": 70.3,
+    "ex_132": 89.4,
+    "match_68": 35.3,
+    "reproduced_56": 32
+   },
+   "jin:CSC-SQL-7B": {
+    "group": "BIRD-specific",
+    "ex_dev": 68.2,
+    "ex_132": 80.3,
+    "match_68": 44.1,
+    "reproduced_56": 32
+   },
+   "jin:CodeS-15B+ev": {
+    "group": "BIRD-specific",
+    "ex_dev": 55.7,
+    "ex_132": 67.4,
+    "match_68": 29.4,
+    "reproduced_56": 27
+   },
+   "jin:CodeS-7B+ev": {
+    "group": "BIRD-specific",
+    "ex_dev": 54.2,
+    "ex_132": 68.9,
+    "match_68": 25.0,
+    "reproduced_56": 24
+   },
+   "jin:DAIL-SQL-gpt4": {
+    "group": "BIRD-specific",
+    "ex_dev": 45.9,
+    "ex_132": 55.3,
+    "match_68": 20.6,
+    "reproduced_56": 12
+   },
+   "jin:GSR": {
+    "group": "BIRD-specific",
+    "ex_dev": 66.0,
+    "ex_132": 87.1,
+    "match_68": 29.4,
+    "reproduced_56": 8
+   },
+   "jin:RSL-SQL-deepseek": {
+    "group": "BIRD-specific",
+    "ex_dev": 63.2,
+    "ex_132": 79.5,
+    "match_68": 32.4,
+    "reproduced_56": 10
+   },
+   "jin:RSL-SQL-gpt4o": {
+    "group": "BIRD-specific",
+    "ex_dev": 67.1,
+    "ex_132": 89.4,
+    "match_68": 32.4,
+    "reproduced_56": 7
+   },
+   "jin:TA-SQL": {
+    "group": "BIRD-specific",
+    "ex_dev": 55.0,
+    "ex_132": 71.2,
+    "match_68": 33.8,
+    "reproduced_56": 17
+   },
+   "legacy:gpt4omini": {
+    "group": "general",
+    "ex_dev": 49.9,
+    "ex_132": 67.4,
+    "match_68": 19.1,
+    "reproduced_56": 6
+   },
+   "legacy:haiku": {
+    "group": "general",
+    "ex_dev": 54.0,
+    "ex_132": 76.5,
+    "match_68": 23.5,
+    "reproduced_56": 3
+   },
+   "legacy:haiku3": {
+    "group": "general",
+    "ex_dev": 45.8,
+    "ex_132": 67.4,
+    "match_68": 19.1,
+    "reproduced_56": 11
+   }
+  },
+  "group_means": {
+   "BIRD-specific": {
+    "ex_dev": 60.6,
+    "ex_132": 76.5,
+    "match_68": 31.4,
+    "reproduced_56": 18.8
+   },
+   "general": {
+    "ex_dev": 56.3,
+    "ex_132": 77.4,
+    "match_68": 21.8,
+    "reproduced_56": 7.0
+   }
+  }
+ },
+ "gaps": {
+  "68": {
+   "gap": 9.52,
+   "boot_tasks_2000": [
+    3.34,
+    15.5
+   ],
+   "boot_crossed_4000": [
+    1.03,
+    18.3
+   ],
+   "permutation": {
+    "observed_gap": 9.52,
+    "n_permutations": 11440,
+    "p_one_sided": 0.0022,
+    "p_two_sided": 0.005
+   }
+  },
+  "132": {
+   "gap": -0.87,
+   "boot_tasks_2000": [
+    -4.99,
+    3.01
+   ],
+   "boot_crossed_4000": [
+    -11.24,
+    9.24
+   ],
+   "permutation": {
+    "observed_gap": -0.87,
+    "n_permutations": 11440,
+    "p_one_sided": 0.5714,
+    "p_two_sided": 0.8912
+   }
+  },
+  "56": {
+   "gap": 21.03,
+   "boot_tasks_2000": [
+    14.91,
+    26.84
+   ],
+   "boot_crossed_4000": [
+    7.28,
+    35.26
+   ],
+   "permutation": {
+    "observed_gap": 21.03,
+    "n_permutations": 11440,
+    "p_one_sided": 0.0057,
+    "p_two_sided": 0.0144
+   }
+  },
+  "decomposition_200": {
+   "ex_gap_200": 2.67,
+   "correct_part": -0.57,
+   "erroneous_part": 3.24
+  }
+ },
+ "robustness": {
+  "type:Data Inconsistency": {
+   "n": 7,
+   "gap": 7.26
+  },
+  "type:Incorrect Assumption": {
+   "n": 8,
+   "gap": -0.2
+  },
+  "type:Incorrect Evidence": {
+   "n": 3,
+   "gap": 13.23
+  },
+  "type:Incorrect SQL": {
+   "n": 36,
+   "gap": 9.74
+  },
+  "type:Query Ambiguity": {
+   "n": 14,
+   "gap": 14.85
+  },
+  "without_ambiguity_and_evidence": {
+   "n": 51,
+   "gap": 7.84
+  },
+  "n_gold_duplicate_rows_on_200": 19,
+  "n_gold_duplicate_rows": 13,
+  "without_duplicate_row_golds": {
+   "n": 55,
+   "gap": 12.99
+  },
+  "executed_only": {
+   "gap": 8.57
+  },
+  "fine_tuned_vs_general": {
+   "n_systems": 4,
+   "gap": 11.61,
+   "boot_tasks_2000": [
+    3.62,
+    19.96
+   ]
+  },
+  "prompt_pipelines_vs_general": {
+   "n_systems": 5,
+   "gap": 7.86,
+   "boot_tasks_2000": [
+    2.31,
+    13.36
+   ]
+  },
+  "leave_one_system_out": {
+   "min": 7.93,
+   "max": 10.87
+  },
+  "regression_control_ex132": {
+   "coef_bird_specific": 9.81,
+   "se": 2.32,
+   "coef_ex132": 0.329
+  },
+  "evidence_control": {
+   "definition": "provisional: erroneous tasks with non-empty evidence",
+   "n": 65,
+   "gap": 9.06
+  },
+  "arcwise_labels": {
+   "n_common": 77,
+   "n_erroneous": 16,
+   "n_correct": 61,
+   "gap_erroneous": 5.65,
+   "gap_correct": 3.02
+  },
+  "count_distinct_on_56": {
+   "definition": "provisional: share of predictions with COUNT(DISTINCT) on the 56",
+   "bird_specific": 27.18,
+   "general": 42.35
+  }
+ },
+ "revision": {
+  "erroneous_old": 68,
+  "erroneous_nov": 69,
+  "corrected": 11,
+  "remaining": 57,
+  "introduced": 12,
+  "gap_on_nov_erroneous": {
+   "n": 69,
+   "gap": 10.01,
+   "boot_tasks_2000": [
+    4.81,
+    15.11
+   ]
+  },
+  "kappa_modified_multiset": {
+   "n_modified": 23,
+   "kappa": 0.164,
+   "ci95": [
+    0.042,
+    0.283
+   ]
+  },
+  "kappa_modified_set": {
+   "n_modified": 22,
+   "kappa": 0.147,
+   "ci95": [
+    0.03,
+    0.266
+   ]
+  },
+  "kappa_modified_sql_text": {
+   "n_modified": 42,
+   "kappa": 0.19,
+   "ci95": [
+    0.046,
+    0.321
+   ]
+  },
+  "same_result_on_56": 27,
+  "same_set_result_on_56": 27,
+  "kendall_tau_fixed_predictions": {
+   "all": {
+    "tau": 0.908,
+    "ci95": [
+     0.845,
+     0.967
+    ]
+   },
+   "no_replaced_89": {
+    "tau": 0.883,
+    "ci95": [
+     0.817,
+     0.95
+    ]
+   }
+  }
+ },
+ "sqlsanity": {
+  "high_on_68": 3,
+  "high_on_68_rate": 0.0441,
+  "high_on_68_wilson95": [
+   0.0151,
+   0.1219
+  ],
+  "bird_clean_xs_flagged": 22,
+  "bird_clean_xs_flagged_erroneous": 22,
+  "salus_frontier_f1": 0.9194,
+  "salus_frontier_plus_sqlsanity_f1": 0.9258
+ },
+ "relabel": {
+  "status": "skipped: relabel files not found"
+ }
+}

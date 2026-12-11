@@ -81,3 +81,11 @@ d'Arcwise-Plat-SQL de garder les ambiguïtés des questions. Liste : `pilot_b.cs
 * 3 requêtes gold dépassent 30 s (tâches 518, 701, et 1131 en novembre) : 0 pour tous, comme le script officiel.
 * La version « frontier » n'est pas le dev.json officiel actuel (70 tâches) ; la datation exacte n'a pas pu être vérifiée.
 * Les 89 tâches remplacées sont recalculées avec difflib ; pilot/v3.py n'était pas disponible ici.
+
+## Chiffres du papier v4 — une seule commande
+`python benchmarks/paper/gold_results.py` (une fois, ≈ 15 min) puis `python benchmarks/paper/make_paper_numbers.py`
+écrivent `results/paper_numbers.json`, `results/table1.tex`, `results/table2.tex`, et comparent chaque chiffre à
+`PAPER_V4` (dans le script) ; ceux qui diffèrent sont listés, jamais corrigés en silence (code de sortie 1).
+Deux contrôles ont une définition provisoire tant que les scripts a1–a8 ne sont pas disponibles ici :
+« usage de l'evidence » et « COUNT(DISTINCT) sur les 56 ». Les golds sont exécutés avec 120 s de limite dans
+`gold_results.py` (4 dépassements restent) ; l'EX garde la limite officielle de 30 s.
