@@ -202,8 +202,8 @@ class DB:
                 return True
         collist = ", ".join(qi(c) for c in cols)
         notnull = " AND ".join(f"{qi(c)} IS NOT NULL" for c in cols)
-        dup = self.scalar(f"SELECT COUNT(*) FROM (SELECT {collist} FROM {qi(table)} WHERE {notnull} "
-                          f"GROUP BY {collist} HAVING COUNT(*) > 1) d")
+        dup = self.probe(f"SELECT 1 FROM {qi(table)} WHERE {notnull} "
+                         f"GROUP BY {collist} HAVING COUNT(*) > 1 LIMIT 1")[1]
         self._unique[key] = not dup
         return not dup
 
@@ -376,6 +376,7 @@ class Analyzer:
             return
         order = [frm.this.alias_or_name]
         multiplied: dict[str, str] = {}
+        kind: dict[str, str] = {}  # "expand": a one-to-many join repeated it; "lookup": reached from many rows
         where = sel.args.get("where")
         for j in joins:
             right = j.this.alias_or_name
@@ -403,7 +404,7 @@ class Analyzer:
                 if self.is_anti_join(scope, right, where):
                     order.append(right)  # only unmatched rows survive: nothing is duplicated
                     continue
-            before = dict(multiplied)
+            before, kind_before = dict(multiplied), dict(kind)
             # does the right side multiply earlier rows?
             right_cols = [p[2] for p in pairs]
             ru = self.side_unique(scope, right, right_cols)
@@ -411,6 +412,7 @@ class Analyzer:
                 for a in order:
                     multiplied.setdefault(a, f"each row matches several `{right}` rows "
                                              f"({right}.{', '.join(right_cols)} is not unique)")
+                    kind.setdefault(a, "expand")
             # does the left side multiply the right rows?
             by_left: dict[str, list[str]] = {}
             for la, lc, _ in pairs:
@@ -420,9 +422,10 @@ class Analyzer:
                     why = (f"`{la}` rows are already duplicated" if la in before else
                            f"several `{la}` rows share the same {la}.{', '.join(lcs)}")
                     multiplied.setdefault(right, why)
+                    kind.setdefault(right, kind_before.get(la, "expand") if la in before else "lookup")
             order.append(right)
         if multiplied:
-            self.check_fanout(scope, multiplied)
+            self.check_fanout(scope, multiplied, kind)
 
     ROWID = {"sqlite": "rowid", "duckdb": "rowid", "postgres": "ctid"}
 
@@ -437,12 +440,17 @@ class Analyzer:
         res = None
         try:
             probe = scope.expression.copy()
+            group = probe.args.get("group")
+            keys = [g.copy() for g in group.expressions] if group else []
             for arg in ("group", "order", "limit", "offset", "having", "distinct", "qualify"):
                 probe.set(arg, None)
             rid = exp.column(self.ROWID[self.dialect], table=alias)
-            probe.set("expressions", [exp.Count(this=exp.Star()).as_("n"),
-                                      exp.Count(this=exp.Distinct(expressions=[rid])).as_("d")])
-            n, d = self.db.probe(probe.sql(dialect=self.dialect))[1][0]
+            # duplicates only matter inside a group: count distinct (group keys, row id)
+            probe.set("expressions", [k.as_(f"__k{i}") for i, k in enumerate(keys)] + [rid.as_("__rid")])
+            inner = probe.sql(dialect=self.dialect)
+            n = self.db.probe(f"SELECT COUNT(*) FROM ({inner}) s")[1][0][0]
+            probe.set("distinct", exp.Distinct())
+            d = self.db.probe(f"SELECT COUNT(*) FROM ({probe.sql(dialect=self.dialect)}) s")[1][0][0]
             res = (int(n or 0), int(d or 0))
         except Exception:
             res = None
@@ -476,7 +484,7 @@ class Analyzer:
         self.add(Finding(WARN if severity == HIGH else severity, code,
                          f"{msg} The join can duplicate `{alias}` rows ({why}).", fix, snippet))
 
-    def check_fanout(self, scope: Scope, multiplied: dict[str, str]) -> None:
+    def check_fanout(self, scope: Scope, multiplied: dict[str, str], kind: dict[str, str]) -> None:
         sel = scope.expression
         has_agg = False
         for agg in self.nodes(scope, exp.AggFunc):
@@ -503,10 +511,14 @@ class Analyzer:
             if hit:
                 a = hit[0]
                 name = type(agg).__name__.upper()
+                lookup = kind.get(a) == "lookup" and not isinstance(agg, exp.Count)
                 self.fanout_finding(
-                    scope, a, multiplied[a], HIGH, "FANOUT_AGGREGATE",
-                    f"{name} over `{a}` values is inflated by the join: the same `{a}` row is counted "
-                    "several times.",
+                    scope, a, multiplied[a], WARN if lookup else HIGH, "FANOUT_AGGREGATE",
+                    (f"{name} over `{a}` values repeats each `{a}` row once per matching row: right if "
+                     f"you mean one value per joined row (e.g. a price per order line), wrong if you mean "
+                     f"one value per `{a}` row.") if lookup else
+                    (f"{name} over `{a}` values is inflated by the join: the same `{a}` row is counted "
+                     "several times."),
                     f"Aggregate `{a}` before joining (subquery/CTE grouped by its key), use "
                     "COUNT(DISTINCT ...), or replace the join with WHERE EXISTS (...).",
                     short(agg, self.dialect))
@@ -574,8 +586,8 @@ class Analyzer:
                     proj = sub_sel.expressions[0].alias_or_name or "c"
                     probe = sub_sel.copy()
                     probe.set("expressions", [sub_sel.expressions[0].unalias().as_("__v")])
-                    nulls = self.db.scalar(f"SELECT COUNT(*) FROM ({probe.sql(dialect=self.dialect)}) s "
-                                           "WHERE s.__v IS NULL")
+                    nulls = self.db.probe(f"SELECT COUNT(*) FROM ({probe.sql(dialect=self.dialect)}) s "
+                                          "WHERE s.__v IS NULL")[1][0][0]
                 except Exception:
                     nulls = None
             snippet = short(n, self.dialect)
@@ -673,17 +685,22 @@ class Analyzer:
             if DATE_ONLY.match(lits[0]) or HAS_TIME.match(lits[0]):
                 continue
             c, t = qi(info["name"]), qi(table)
+            try:
+                if not self.db.probe(f"SELECT 1 FROM {t} LIMIT 1")[1]:
+                    continue  # empty table: nothing to compare with
+            except Exception:
+                continue
             for lit in lits:
                 try:
-                    n = self.db.scalar(f"SELECT COUNT(*) FROM {t} WHERE CAST({c} AS VARCHAR) = ?", (lit,))
+                    n = self.db.probe(f"SELECT 1 FROM {t} WHERE CAST({c} AS VARCHAR) = ? LIMIT 1", (lit,))[1]
                     if n:
                         continue
-                    _, rows = self.db.query(
+                    _, rows = self.db.probe(
                         f"SELECT DISTINCT CAST({c} AS VARCHAR) FROM {t} "
                         f"WHERE LOWER(TRIM(CAST({c} AS VARCHAR))) = LOWER(TRIM(?)) LIMIT 5", (lit,))
                     near = [r[0] for r in rows]
                     if not near:
-                        _, rows = self.db.query(
+                        _, rows = self.db.probe(
                             f"SELECT DISTINCT CAST({c} AS VARCHAR) FROM {t} WHERE {c} IS NOT NULL LIMIT 2000")
                         near = difflib.get_close_matches(lit, [r[0] for r in rows], n=3, cutoff=0.6)
                 except Exception:
@@ -701,7 +718,7 @@ class Analyzer:
         if info["type"] and not any(t in info["type"] for t in TEXT_TYPES):
             return False
         try:
-            _, rows = self.db.query(f"SELECT {qi(info['name'])} FROM {qi(table)} "
+            _, rows = self.db.probe(f"SELECT {qi(info['name'])} FROM {qi(table)} "
                                     f"WHERE {qi(info['name'])} IS NOT NULL LIMIT 50")
         except Exception:
             return False

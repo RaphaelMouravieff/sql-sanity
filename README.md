@@ -28,35 +28,48 @@ date formats) to flag these bugs before the number leaves the terminal.
 
 <p align="center"><img src="assets/demo.png" alt="sqlsanity flags a join fan-out that inflates a SUM" width="90%"></p>
 
-## Found in the wild: 59 wrong gold answers in BIRD
+## Found in the wild: wrong gold answers in BIRD and Spider
 
-<p align="center"><img src="assets/bird.png" alt="59 wrong gold answers found in BIRD" width="90%"></p>
+<p align="center"><img src="assets/benchmarks.png" alt="sql-sanity finds wrong gold answers in the BIRD and Spider text-to-SQL benchmarks" width="90%"></p>
 
-[BIRD](https://bird-bench.github.io) is one of the reference benchmarks for text-to-SQL. We ran
-`sqlsanity` on the 1,534 gold queries of its dev set: **no LLM, no API key, 75 seconds on a
-laptop**. It raised 78 high-severity findings. We reviewed each one by hand:
+[BIRD](https://bird-bench.github.io) and [Spider](https://yale-lily.github.io/spider) are the
+reference benchmarks for text-to-SQL: models are scored by comparing their result with the
+result of a human-written "gold" query. We ran `sqlsanity` on **20,000+ gold queries**, with
+**no LLM and no API key** (a few minutes on a laptop), then reviewed the high-severity findings
+by hand:
 
-| Verdict | Queries |
-|---|---|
-| The gold query answers a different question than the one asked | **59** |
-| Technically right, but harmless here or the question is ambiguous | 12 |
-| False positive | 7 |
+| Benchmark | Questions | HIGH findings | Reviewed | Gold answer is wrong | Harmless or ambiguous | False positive |
+|---|---:|---:|---|---:|---:|---:|
+| BIRD dev | 1,534 | 73 | all | **56** | 10 | 7 |
+| BIRD train | 9,428 | 724 | random sample of 50 | **32 / 50** (≈ 460 overall) | 8 / 50 | 10 / 50 |
+| Spider dev | 1,034 | 4 | all | **4** | 0 | 0 |
+| Spider test | 2,147 | 19 | all | **9** | 4 | 6 |
+| Spider train | 7,000 | 38 | all | **19** | 14 | 5 |
 
-Most of the 59 count joined rows instead of entities. Two examples:
+That is **120 wrong gold answers confirmed by hand**, and several hundred more expected in BIRD
+train. A model that answers these questions correctly is scored as wrong. Some examples:
 
-- *"How many male patients have their GOT in the normal range?"* The gold query joins
+- **BIRD**, *"How many male patients have their GOT in the normal range?"* The gold query joins
   patients to their lab tests and returns **1,924**: the number of tests. There are **45** patients.
-- *"How many French drivers obtain a lap time under 2 minutes?"* Gold: **24,465** (lap records).
-  Drivers: **9**.
+- **BIRD**, *"How many French drivers obtain a lap time under 2 minutes?"* Gold: **24,465** (lap
+  records). Drivers: **9**.
+- **Spider**, *"How many home games did the Boston Red Stockings play from 1990 to 2000?"* Gold:
+  **4,325**, about 393 home games a season. The `team` table has one row per season, so joining on
+  the team id repeats every game. The real total is **865**; the same bug multiplies the team's
+  2010 salary bill by five.
+- **Spider**, *"Find the titles of movies that don't have any rating."* The gold query compares
+  with the *string* `'null'`, so it returns nothing, although three movies are unrated.
+- **Case and spacing**: `'timmothy'` for `'Timmothy'`, `'large plated tin'` for
+  `'LARGE PLATED TIN'`, `'C Programming'` where the data says `'C  Programming'`, a chemistry
+  filter on `'c1'` (digit one) where chlorine is stored as `'cl'`. Each one makes the gold query
+  return nothing, or only part of the answer.
 
-It also caught a gold filter on `element = 'c1'` (digit one) where chlorine is stored as
-`'cl'`, and one on `'Mornington'` where the data says `'mornington'`.
-
-Every finding and our verdict are in [`bird/high_findings_reviewed.csv`](bird/high_findings_reviewed.csv);
-reproduce with [`bird/scan_bird.py`](bird/scan_bird.py). Annotation errors in BIRD are
-documented in depth by [a 2026 study](https://arxiv.org/abs/2601.08778), which found far
-more with an LLM agent plus human review. The point here is different: a cheap, deterministic
-check catches a whole class of them, and the same check runs on *your* queries.
+Every finding and our verdict are in [`benchmarks/`](benchmarks/); reproduce them with
+[`benchmarks/scan_benchmark.py`](benchmarks/scan_benchmark.py). Verdicts are our own judgment,
+and some calls are debatable: the CSVs say why for each one. Annotation errors in BIRD are
+documented in depth by [a 2026 study](https://arxiv.org/abs/2601.08778), which found many more
+with an LLM agent plus human review. The point here is different: a cheap, deterministic check
+catches a whole class of them, and the same check runs on *your* queries.
 
 ## Quickstart
 
@@ -148,7 +161,7 @@ On this small, clean demo schema, **not much**. We asked Claude Sonnet and Claud
 agents with a SQLite shell, no skill) the 8 questions: both answered all 8 correctly. These
 traps are textbook, and good models know the textbook.
 
-Real schemas are another story, as the BIRD results above show: whether a join key is unique,
+Real schemas are another story, as the benchmark results above show: whether a join key is unique,
 whether a column has NULLs or a time part, is information that lives in the data, not in the
 question. That is what `sqlsanity` checks. It matters most for one-shot text-to-SQL pipelines,
 small and local models, large messy schemas, and SQL written by people that nobody reviews.
